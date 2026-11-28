@@ -400,7 +400,11 @@ function record(id, ok) { const m = P.mastery[id] = P.mastery[id] || {run: 0, se
 /* one stat per question, on the first answer only */
 function ddLog(mode, topic, ok, slip, tries) {
   if (S.logged) return; S.logged = true;
-  try { if (window.ddTrack) ddTrack({game: 'organic', course: COURSE, mode, topic, correct: !!ok, slip: ok ? '' : (slip || ''), tries: tries || ''}); } catch {}
+  /* per-question stats: item = question kind + group (spot.<molecule>.<group> for Spot It); choices are drawn fresh each time,
+     so the outcome goes in pick: 0 right on the first try, 1 wrong, 3 answer shown without a try */
+  let it = {};
+  try { const q = S.q; it = {item: (q.kind === 'spot' ? 'spot.' + q.m.id + '.' + q.g.id : q.kind + '.' + q.g.id).slice(0, 40), pick: ok ? 0 : tries === 'revealed' ? 3 : 1, key: 0, ver: 'out1'}; } catch { it = {}; }
+  try { if (window.ddTrack) ddTrack({game: 'organic', course: COURSE, mode, topic, correct: !!ok, slip: ok ? '' : (slip || ''), tries: tries || '', ...it}); } catch {}
 }
 /* mistake catchers: look-alike groups students mix up (either direction) */
 const SLIPS = [
