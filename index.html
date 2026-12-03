@@ -36,6 +36,7 @@ button,select,input{font:inherit;color:inherit}
 .hero-logo{width:128px;height:128px;flex:none;filter:drop-shadow(0 6px 8px #0002)}.hero-logo svg{width:100%;height:100%;display:block}img.hero-logo{object-fit:contain}
 
 /* directions */
+.howto-row{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.howto-row>details.directions{flex:1;min-width:0;margin:0}.howto-row #tourSlot .ddtour-btn{min-height:57px;border-radius:20px;white-space:nowrap}
 details.directions{margin:12px 0;border:2px solid #c9b6e6;border-bottom-width:5px;border-radius:20px;background:linear-gradient(120deg,#f6f2ff,#fff6f0)}
 details.directions>summary{list-style:none;cursor:pointer;padding:12px 18px;font-weight:900;font-size:18px;display:flex;justify-content:space-between;align-items:center;min-height:50px}
 details.directions>summary::-webkit-details-marker{display:none}
@@ -162,6 +163,7 @@ details.journey>summary::-webkit-details-marker{display:none}
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <!-- Canvas: grow the iframe to fit the game (no inner scrollbar). Idea: Rob Gilley -->
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 </head>
 <body>
 <div class="toast" id="toast" role="status"></div>
@@ -172,14 +174,14 @@ details.journey>summary::-webkit-details-marker{display:none}
 <p class="subtitle">Pick a mode below. Flip the cards first, then quiz yourself.</p></div>
 <img class="hero-logo" id="heroLogo" src="assets/mascot/flip-idle.webp" width="128" height="128" alt="Flip, the Functional Group Flashcards mascot: a smiling flashcard"></section>
 
-<details class="directions" id="howTo"><summary><span><span data-icon="book"></span> How to play</span> <span class="sum-hint">Tap to open</span></summary>
+<div class="howto-row"><details class="directions" id="howTo"><summary><span><span data-icon="book"></span> How to play</span> <span class="sum-hint">Tap to open</span></summary>
 <div class="howto">
 <div class="ht-step"><span class="ht-num">1</span><b>Start with Study</b><span>Tap a card to flip it.</span></div>
 <div class="ht-step"><span class="ht-num">2</span><b>Pick a quiz</b><span>Tap an answer, then <em>Check</em>.</span></div>
 <div class="ht-step"><span class="ht-num">3</span><b>Stuck?</b><span><em>Hint</em> helps. <em>Show Answer</em> explains it and counts as Assisted.</span></div>
 <div class="ht-step"><span class="ht-num">4</span><b>Fill the grid</b><span>Each group turns green after 3 correct in a row.</span></div>
 <div class="ht-step"><span class="ht-num">5</span><b>Before a skill check</b><span><em>Skill Check Prep</em>: 10 mixed questions, then a study plan.</span></div>
-</div></details>
+</div></details><div id="tourSlot"></div></div>
 
 <nav class="mode-grid" id="modeGrid" aria-label="Choose a study mode"></nav>
 
@@ -737,6 +739,14 @@ function init() {
   setMode(m0, null, false);
   if (m0 === 'study') window.scrollTo(0, 0); else ddJumpTo(() => $('practice'));
   ddLabView(['practice']);
+  /* first-time tour (games/brand/tour.v1.js): once per device for a new student; never over a ?mode=, ?view=lab or ?groups= link (textbook boxes); 🧭 Tour replays it */
+  if (window.ddTour) ddTour.init({id: 'organic', button: '#tourSlot', isNew: () => !P.xp && !P.answered && !Object.keys(P.studied || {}).length, auto: () => { const sp = new URLSearchParams(location.search); return !['mode', 'view', 'groups'].some(k => sp.has(k)); }, steps: () => [
+    ['#modeGrid', 'All the modes. New? Start with <b>Study</b> to flip the cards, then pick a quiz. Tap a mode to switch any time.'],
+    ['#practice', 'Your card or question is here. In a quiz, tap an answer, then <b>Check Answer</b>. Stuck? <b>Hint</b> gives a clue. <b>Show Answer</b> explains it but counts as Assisted.'],
+    ['#flash', 'Tap the card to flip it. The back shows the key feature, a real example, and where you meet it in health care.'],
+    ['#mastery', '<b>Your 17 groups</b>: each one turns green after 3 correct in a row.'],
+    ['#refs', '<b>All 17 groups at a glance</b>: every structure in one place. Tap to open it.'],
+    ['#journey', '<b>Chemistry Journey</b>: your XP, level, and badges. Progress saves on this device.']].filter(([q]) => { const e = document.querySelector(q); return e && e.getClientRects().length; })});
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 </script>
