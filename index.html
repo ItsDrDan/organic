@@ -163,7 +163,7 @@ details.journey>summary::-webkit-details-marker{display:none}
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <!-- Canvas: grow the iframe to fit the game (no inner scrollbar). Idea: Rob Gilley -->
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
-<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 </head>
 <body>
 <div class="toast" id="toast" role="status"></div>
@@ -739,14 +739,15 @@ function init() {
   setMode(m0, null, false);
   if (m0 === 'study') window.scrollTo(0, 0); else ddJumpTo(() => $('practice'));
   ddLabView(['practice']);
-  /* first-time tour (games/brand/tour.v1.js): once per device for a new student; never over a ?mode=, ?view=lab or ?groups= link (textbook boxes); 🧭 Tour replays it */
+  /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode=, ?view=lab or ?groups= link (textbook boxes); 🧭 Tour replays it */
   if (window.ddTour) ddTour.init({id: 'organic', button: '#tourSlot', isNew: () => !P.xp && !P.answered && !Object.keys(P.studied || {}).length, auto: () => { const sp = new URLSearchParams(location.search); return !['mode', 'view', 'groups'].some(k => sp.has(k)); }, steps: () => [
-    ['#modeGrid', 'All the modes. New? Start with <b>Study</b> to flip the cards, then pick a quiz. Tap a mode to switch any time.'],
-    ['#practice', 'Your card or question is here. In a quiz, tap an answer, then <b>Check Answer</b>. Stuck? <b>Hint</b> gives a clue. <b>Show Answer</b> explains it but counts as Assisted.'],
+    ['#modeGrid .mode-btn', 'New? Start with <b>Study</b> to flip the cards. The other tiles are quizzes. Tap one to switch any time.'],
     ['#flash', 'Tap the card to flip it. The back shows the key feature, a real example, and where you meet it in health care.'],
-    ['#mastery', '<b>Your 17 groups</b>: each one turns green after 3 correct in a row.'],
+    /* quiz buttons: only while a quiz question is open (Study has none, Spot It has no Check Answer) */
+    ...($('hintBtn') ? [['#practice .btn-row', ($('checkBtn') ? 'Tap an answer, then <b>Check Answer</b>. ' : '') + '<b>Hint</b> gives a clue. <b>Show Answer</b> explains it but counts as Assisted.']] : []),
+    ['#mastery h2', '<b>Your 17 groups</b>: each one turns green after 3 correct in a row.'],
     ['#refs', '<b>All 17 groups at a glance</b>: every structure in one place. Tap to open it.'],
-    ['#journey', '<b>Chemistry Journey</b>: your XP, level, and badges. Progress saves on this device.']].filter(([q]) => { const e = document.querySelector(q); return e && e.getClientRects().length; })});
+    ['#journey', '<b>Chemistry Journey</b>: your XP, level, and badges. Saved on this device.']].filter(([q]) => { const e = document.querySelector(q); return e && e.getClientRects().length; })});
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 </script>
