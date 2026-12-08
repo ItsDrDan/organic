@@ -580,7 +580,7 @@ function nextSpot() {
   ${FLIP_ROW('<div class="hintbox" id="hintBox"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div>')}`;
   const svg = q.svg = drawMol(m, i => spotTap(i));
   $('prompt').append(svg); flipMood('idle');
-  $('hintBtn').onclick = hint; $('showBtn').onclick = () => { q.svg.clear(); q.svg.mark(m.groups[g.id].flat(), 'ans'); finish(false, true); }; $('nextBtn').onclick = () => { S.i++; nextSpot(); };
+  $('hintBtn').onclick = hint; $('showBtn').onclick = () => { q.svg.clear(); q.svg.mark(m.groups[g.id].flat(), 'ans'); finish(false, true); }; $('nextBtn').onclick = () => { S.i++; nextSpot(); if (window.ddView) ddView.toQuestion($('area')); /* keep the new question on screen, also in Canvas */ };
   updateStats();
 }
 function spotTap(i) {
@@ -653,7 +653,7 @@ function nextQuestion() {
     b.onclick = () => { if (S.answered) return; S.picked = o.id; ans.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
     ans.append(b);
   });
-  $('checkBtn').onclick = check; $('hintBtn').onclick = hint; $('showBtn').onclick = () => finish(false, true); $('nextBtn').onclick = () => { S.i++; nextQuestion(); };
+  $('checkBtn').onclick = check; $('hintBtn').onclick = hint; $('showBtn').onclick = () => finish(false, true); $('nextBtn').onclick = () => { S.i++; nextQuestion(); if (window.ddView) ddView.toQuestion($('area')); /* keep the new question on screen, also in Canvas */ };
   updateStats();
 }
 function fmt(f) { return esc(f).replace(/[₀-₉]+/g, m => '<sub>' + [...m].map(c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('') + '</sub>'); }
