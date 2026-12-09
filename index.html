@@ -109,6 +109,12 @@ details[open]>summary .sum-hint{background:#fff;color:var(--brand);border:1.5px 
 .action.next{margin-left:auto}
 /* second Next under the explanation (Dr. Dan, 2026-12-08) */
 .fb-next-row{display:flex;justify-content:flex-end;margin-top:10px}#fbNextBtn{margin-left:0;min-height:44px}
+/* button + directions standard (2026-12-08): shared .dd-* classes in the game's purple; one filled button at a time */
+.app{--accent:var(--brand);--accent-d:var(--edge);--accent-soft:#f1e9fa}
+.btn-row.dd-answer{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn-row.dd-answer>.next{grid-column:1/-1}.btn-row.dd-done{display:none}
+.btn-row .dd-btn-soft{box-shadow:none;transform:none}.btn-row .dd-btn{box-shadow:0 3px 0 var(--accent-d)}
+.toprow h2{flex:1 1 auto}.toprow #skipBtn{flex:none}
+.mode-grid>.dd-group{grid-column:1/-1;margin:6px 0 0}.mode-grid>.dd-group:first-child{margin-top:0}
 @media (max-width:700px){#fbNextBtn{flex:1 1 100%}}
 .feedback{margin-top:12px;border-radius:16px;padding:12px 14px;display:none;font-size:16px}
 .feedback.good{display:block;background:var(--good-bg);border:1.5px solid #9fd8bb}
@@ -145,7 +151,7 @@ details[open]>summary .sum-hint{background:#fff;color:var(--brand);border:1.5px 
 .mtile .struct{width:64px;margin:0 auto 2px}.mtile .struct .el{font-size:30px}.mtile .struct line,.mtile .struct polyline,.mtile .struct polygon,.mtile .struct path{stroke-width:4}
 .mtile.l1{background:#fff3e6;border-color:#ffd6a8}.mtile.l2{background:#fff9db;border-color:#ffe08a}.mtile.l3{background:#e6f7ee;border-color:#9fd8bb}
 .mtile small{display:block;color:var(--muted);font-weight:700;font-size:11px}
-details.journey>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.journey>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
 details.journey>summary::-webkit-details-marker{display:none}
 .journey-chip{background:#f6f1fb;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--brand)}
 .xp-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-weight:800;font-size:14px;margin-top:12px}
@@ -156,11 +162,11 @@ details.journey>summary::-webkit-details-marker{display:none}
 .jbadge.on{opacity:1;background:#fff6d6;border:1.5px solid #ffd59a}
 .jbadge .ic{font-size:24px;color:var(--brand-d);display:grid;place-items:center}.jbadge img.ic{width:40px;height:40px;flex:none;object-fit:contain}
 .toast .t-ic{width:28px;height:28px;vertical-align:middle;margin:-4px 8px -4px -6px}.jbadge b{display:block;font-size:14px}
-.journey-reset{margin-top:10px;border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13px}
+.journey-reset{margin-top:10px;border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13px;min-height:44px}
 .footer-note{color:var(--muted);font-size:13.5px;margin:12px 4px 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--edge);color:#fff;padding:10px 18px;border-radius:999px;font-weight:900;opacity:0;transition:.25s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:860px){.mode-grid{grid-template-columns:repeat(2,1fr)}.mode-btn:last-child:nth-child(odd){grid-column:1/-1}.main{grid-template-columns:1fr}.answers.pics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.mode-grid{grid-template-columns:repeat(2,1fr)}.mode-btn.solo{grid-column:1/-1}.main{grid-template-columns:1fr}.answers.pics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.hero{padding:14px 16px}.hero-logo{width:84px;height:84px}.answers{grid-template-columns:1fr}.answers.pics{grid-template-columns:repeat(2,1fr)}.mode-title{font-size:22px}.action{padding:10px 14px;font-size:16px}.stat{min-width:64px}}
 </style>
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
@@ -179,20 +185,21 @@ details.journey>summary::-webkit-details-marker{display:none}
 <p class="subtitle">Pick a mode below. Flip the cards first, then quiz yourself.</p></div>
 <img class="hero-logo" id="heroLogo" src="assets/mascot/flip-idle.webp" width="128" height="128" alt="Flip, the Functional Group Flashcards mascot: a smiling flashcard"></section>
 
-<div class="howto-row"><details class="directions" id="howTo"><summary><span><span data-icon="book"></span> How to play</span> <span class="sum-hint">Tap to open</span></summary>
-<div class="howto">
-<div class="ht-step"><span class="ht-num">1</span><b>Start with Study</b><span>Tap a card to flip it.</span></div>
-<div class="ht-step"><span class="ht-num">2</span><b>Pick a quiz</b><span>Tap an answer, then <em>Check</em>.</span></div>
-<div class="ht-step"><span class="ht-num">3</span><b>Stuck?</b><span><em>Hint</em> helps. <em>Show Answer</em> explains it and counts as Assisted.</span></div>
-<div class="ht-step"><span class="ht-num">4</span><b>Fill the grid</b><span>Each group turns green after 3 correct in a row.</span></div>
-<div class="ht-step"><span class="ht-num">5</span><b>Before a skill check</b><span><em>Skill Check Prep</em>: 10 mixed questions, then a study plan.</span></div>
-</div></details><div id="tourSlot"></div></div>
+<ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Start with <b>Study</b></span></li><li><i>2</i><span>Tap an answer, then <b>Check</b></span></li><li><i>3</i><span>Stuck? <b>💡 Hint</b></span></li></ol>
+<div class="dd-help"><div id="tourSlot"></div><details class="dd-tips" id="howTo"><summary>More tips</summary><ul>
+<li><b>Start with Study:</b> tap a card to flip it. Then move down the list: <b>Learn → Practice → Test yourself</b>.</li>
+<li><b>Pick a quiz:</b> tap an answer, then <b>Check Answer</b>. After the explanation, <b>Next →</b> shows right under it.</li>
+<li><b>Stuck?</b> <b>💡 Hint</b> helps. <b>👀 Show answer</b> explains it and counts as Assisted.</li>
+<li><b>Skip ↻</b> gives you a different question (not in Skill Check Prep).</li>
+<li><b>Fill the grid:</b> each group turns green after 3 correct in a row.</li>
+<li><b>Before a skill check:</b> <b>Skill Check Prep</b> is 10 mixed questions, then a study plan.</li>
+</ul></details></div>
 
 <nav class="mode-grid" id="modeGrid" aria-label="Choose a study mode"></nav>
 
 <div class="main">
 <section class="card" id="practice">
-  <div class="toprow"><h2 class="mode-title" id="modeTitle">Study</h2>
+  <div class="toprow"><h2 class="mode-title" id="modeTitle">Study</h2><button type="button" class="dd-btn-quiet" id="skipBtn" hidden>Skip ↻</button>
     <div class="statbar"><span class="stat"><small>Correct</small><b id="sCorrect">0</b></span><span class="stat"><small>Streak <span data-icon="flame"></span></small><b id="sStreak">0</b></span><span class="stat"><small>Best</small><b id="sBest">0</b></span><span class="stat" title="Questions where you used Show Answer"><small>Assisted</small><b id="sAssisted">0</b></span></div></div>
   <div class="progress" id="progress"><i id="progressFill" style="width:0"></i></div>
   <div id="area"></div>
@@ -374,7 +381,7 @@ function flipMood(m, hold) { if (!hold && Date.now() < flipHold) return; if (hol
 ['idle', 'thinking', 'correct', 'oops', 'victory'].forEach(m => { const i = new Image(); i.src = 'assets/mascot/flip-' + m + '.webp'; });
 const FLIP_ROW = (fbInner) => `<div class="fb-row"><img class="flip-mood" src="assets/mascot/flip-idle.webp" width="64" height="64" alt="" aria-hidden="true"><div class="fb-col">${fbInner}</div></div>`;
 /* Next button under the explanation too (Dr. Dan, 2026-12-08): a copy of the row's Next → button, shown with it, so students don't scroll back up */
-(function(){const area=document.getElementById('area');if(!area)return;const sync=()=>{const n=document.getElementById('nextBtn'),f=document.getElementById('feedback');let r=document.getElementById('fbNextRow');const on=!!(n&&f&&!n.classList.contains('hidden')&&f.textContent.trim());if(!on){if(r)r.remove();return}if(!r){r=document.createElement('div');r.className='fb-next-row';r.id='fbNextRow';r.innerHTML='<button class="action primary next" id="fbNextBtn" type="button"></button>';(f.closest('.fb-row')||f).insertAdjacentElement('afterend',r);r.firstChild.onclick=()=>{const b=document.getElementById('nextBtn');if(b)b.click();/* jump, not smooth: iOS Safari cancels a long smooth scroll while the new question draws (same as Equilibrium Park) */if(window.ddView){ddView.toQuestion(document.getElementById('area'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(document.getElementById('area'),{behavior:'auto'}),250)}}}const b=r.firstChild;if(b.innerHTML!==n.innerHTML)b.innerHTML=n.innerHTML};new MutationObserver(sync).observe(area,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']})})();
+(function(){const area=document.getElementById('area');if(!area)return;const sync=()=>{const n=document.getElementById('nextBtn'),f=document.getElementById('feedback');let r=document.getElementById('fbNextRow');const on=!!(n&&f&&!n.classList.contains('hidden')&&f.textContent.trim());if(!on){if(r)r.remove();return}if(!r){r=document.createElement('div');r.className='fb-next-row';r.id='fbNextRow';r.innerHTML='<button class="action primary next dd-btn dd-wide" id="fbNextBtn" type="button"></button>';(f.closest('.fb-row')||f).insertAdjacentElement('afterend',r);r.firstChild.onclick=()=>{const b=document.getElementById('nextBtn');if(b)b.click();/* jump, not smooth: iOS Safari cancels a long smooth scroll while the new question draws (same as Equilibrium Park) */if(window.ddView){ddView.toQuestion(document.getElementById('area'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(document.getElementById('area'),{behavior:'auto'}),250)}}}const b=r.firstChild;if(b.innerHTML!==n.innerHTML)b.innerHTML=n.innerHTML};new MutationObserver(sync).observe(area,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']})})();
 
 const BADGES = [
   {id: 'first', ic: 'sparkle', name: 'First Flip', desc: 'Flip your first card'},
@@ -436,9 +443,14 @@ const MODES = [
   {id: 'mixed', ic: 'dice', name: 'Mixed', sub: 'All three quiz styles'},
   {id: 'skill', ic: 'clipboard', name: 'Skill Check Prep', sub: '10 mixed questions, then a study plan'},
 ];
+/* modes in learning order (button standard, 2026-12-08): Learn → Practice → Test yourself. Ids (and ?mode= links) unchanged. */
+const MODE_GROUPS = [['Learn', ['study']], ['Practice', ['p2n', 'n2p', 'real', 'spot', 'mixed']], ['Test yourself', ['skill']]];
 function renderModes() {
-  $('modeGrid').innerHTML = MODES.map(m => `<button type="button" class="mode-btn" data-mode="${m.id}"><img class="mode-icon" src="assets/menu/mode-${m.id}.webp" width="44" height="44" alt="" aria-hidden="true"><span class="mode-name">${m.name}</span><small>${m.sub}</small></button>`).join('');
+  const fresh = !P.xp && !P.answered && !Object.keys(P.studied || {}).length;
+  $('modeGrid').innerHTML = MODE_GROUPS.map(([gn, ids], gi) => `<h3 class="dd-group"><i>${gi + 1}</i>${gn}</h3>` + ids.map((id, k) => { const m = MODES.find(x => x.id === id); return `<button type="button" class="mode-btn${k === ids.length - 1 && ids.length % 2 ? ' solo' : ''}" data-mode="${m.id}"><img class="mode-icon" src="assets/menu/mode-${m.id}.webp" width="44" height="44" alt="" aria-hidden="true"><span class="mode-name">${m.name}${fresh && m.id === 'study' ? '<span class="dd-start">Start here</span>' : ''}</span><small>${m.sub}</small></button>`; }).join('')).join('');
 }
+/* quiet Skip ↻ (button standard): a different question in the practice modes; never in Study or Skill Check Prep (a test), never after answering */
+function skipVis(on) { $('skipBtn').hidden = !(on && S.mode !== 'study' && S.mode !== 'skill' && !S.answered && S.i < S.deck.length - 1); }
 /* ?groups=alcohol,phenol,… limits Spot It to the families a textbook section has taught so far (2026-11-14) */
 function spotPool() { let only = []; try { only = (new URLSearchParams(location.search).get('groups') || '').split(',').filter(g => byId[g]); } catch {} const pool = only.length ? SPOT_TASKS.filter(t => only.includes(t.g)) : SPOT_TASKS; return pool.length ? pool : SPOT_TASKS; }
 /* deck (optional): a list of group ids to quiz, e.g. the groups missed on a Skill Check Prep */
@@ -446,7 +458,7 @@ function setMode(id, deck, scroll = true) {
   S.mode = id; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === id));
   $('modeTitle').textContent = deck ? 'Practice my missed groups' : MODES.find(m => m.id === id).name;
   S.deck = id === 'spot' ? shuffle(spotPool()).slice(0, 10) : deck ? shuffle(deck) : id === 'skill' ? shuffle(GROUPS.map(g => g.id)).slice(0, 10) : shuffle(GROUPS.map(g => g.id));
-  S.i = 0; S.correct = 0; S.streak = 0; S.results = []; updateStats();
+  S.i = 0; S.correct = 0; S.streak = 0; S.results = []; updateStats(); skipVis(false);
   if (id === 'study') renderStudy(); else if (id === 'spot') nextSpot(); else nextQuestion();
   if (scroll) $('practice').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -583,12 +595,12 @@ function nextSpot() {
   const area = $('area');
   area.innerHTML = `<p class="kicker">Tap any atom of the <b style="color:var(--C)">${esc(g.name.toLowerCase())}</b> group. <span style="color:var(--soft)">(${S.i + 1} of ${S.deck.length})</span></p>
   <p class="spotname">${esc(m.name)}</p><p class="spotuse">${esc(m.use)}</p><div class="prompt" id="prompt" style="min-height:0"></div>
-  <div class="btn-row"><button class="action" id="hintBtn" type="button">${ico('bulb')} Hint</button><button class="action" id="showBtn" type="button">Show Answer</button><button class="action primary next hidden" id="nextBtn" type="button">Next →</button></div>
+  <div class="btn-row dd-answer"><button class="action dd-btn-soft dd-hint" id="hintBtn" type="button">${ico('bulb')} Hint</button><button class="action dd-btn-soft dd-show" id="showBtn" type="button">${ico('eye')} Show answer</button><button class="action primary next hidden" id="nextBtn" type="button">Next →</button></div>
   ${FLIP_ROW('<div class="hintbox" id="hintBox"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div>')}`;
   const svg = q.svg = drawMol(m, i => spotTap(i));
   $('prompt').append(svg); flipMood('idle');
   $('hintBtn').onclick = hint; $('showBtn').onclick = () => { q.svg.clear(); q.svg.mark(m.groups[g.id].flat(), 'ans'); finish(false, true); }; $('nextBtn').onclick = () => { S.i++; nextSpot(); if (window.ddView) ddView.toQuestion($('area')); /* keep the new question on screen, also in Canvas */ };
-  updateStats();
+  skipVis(true); updateStats();
 }
 function spotTap(i) {
   if (S.answered) return; const q = S.q, m = q.m, g = q.g;
@@ -601,10 +613,10 @@ function spotTap(i) {
   let slip = null;
   if (other.length) {
     const o = byId[other.includes('phenol') ? 'phenol' : other[0]]; q.svg.mark(m.groups[o.id].find(x => x.includes(i)), 'no'); slip = findSlip(o.id, g.id);
-    fb.innerHTML = `<b>Not yet.</b> That atom is part of the <b>${esc(o.name.toLowerCase())}</b> group: ${esc(o.key)}${slip ? `<br><span class="tip-label">${ico('bulb')} Professor Tip:</span> ${esc(slip.tip)}` : ''} Find the ${esc(g.name.toLowerCase())}${S.tries >= 2 ? ', or tap <b>Hint</b> or <b>Show Answer</b>' : ''}.`;
+    fb.innerHTML = `<b>Not yet.</b> That atom is part of the <b>${esc(o.name.toLowerCase())}</b> group: ${esc(o.key)}${slip ? `<br><span class="tip-label">${ico('bulb')} Professor Tip:</span> ${esc(slip.tip)}` : ''} Find the ${esc(g.name.toLowerCase())}${S.tries >= 2 ? ', or tap <b>Hint</b> or <b>Show answer</b>' : ''}.`;
   } else {
     q.svg.mark([i], 'no');
-    fb.innerHTML = `<b>Not yet.</b> That ${ELN[atomEl(m.atoms[i][0])]} is part of the carbon skeleton, not a functional group. Find the ${esc(g.name.toLowerCase())}${S.tries >= 2 ? ', or tap <b>Hint</b> or <b>Show Answer</b>' : ''}.`;
+    fb.innerHTML = `<b>Not yet.</b> That ${ELN[atomEl(m.atoms[i][0])]} is part of the carbon skeleton, not a functional group. Find the ${esc(g.name.toLowerCase())}${S.tries >= 2 ? ', or tap <b>Hint</b> or <b>Show answer</b>' : ''}.`;
   }
   if (S.tries === 1) { S.streak = 0; updateStats(); record(g.id, false); ddLog('Spot It', g.name, false, slip ? slip.id : 'other', S.hinted ? 'hint' : ''); S.results.push({id: g.id, kind: 'spot', ok: false, slip: slip && slip.id}); }
 }
@@ -647,7 +659,7 @@ function nextQuestion() {
   const area = $('area'); flipMood('idle');
   const kicker = kind === 'p2n' ? 'Which functional group is this?' : kind === 'n2p' ? 'Which structure shows this group?' : 'Which functional group does this real compound contain?';
   area.innerHTML = `<p class="kicker">${kicker} <span style="color:var(--soft)">(${S.i + 1} of ${S.deck.length})</span></p><div class="prompt ${kind === 'p2n' ? '' : 'short'}" id="prompt"></div><div class="answers ${kind === 'n2p' ? 'pics' : ''}" id="answers" role="group" aria-label="Answer choices"></div>
-  <div class="btn-row"><button class="action primary" id="checkBtn" type="button">Check Answer</button><button class="action" id="hintBtn" type="button">${ico('bulb')} Hint</button><button class="action" id="showBtn" type="button">Show Answer</button><button class="action primary next hidden" id="nextBtn" type="button">Next →</button></div>
+  <div class="btn-row dd-answer"><button class="action primary dd-btn" id="checkBtn" type="button">Check Answer</button><button class="action dd-btn-soft dd-hint" id="hintBtn" type="button">${ico('bulb')} Hint</button><button class="action dd-btn-soft dd-show" id="showBtn" type="button">${ico('eye')} Show answer</button><button class="action primary next hidden" id="nextBtn" type="button">Next →</button></div>
   ${FLIP_ROW('<div class="hintbox" id="hintBox"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div>')}`;
   const prompt = $('prompt');
   if (kind === 'p2n') prompt.append(drawGroup(g, {hideName: true}));
@@ -661,7 +673,7 @@ function nextQuestion() {
     ans.append(b);
   });
   $('checkBtn').onclick = check; $('hintBtn').onclick = hint; $('showBtn').onclick = () => finish(false, true); $('nextBtn').onclick = () => { S.i++; nextQuestion(); if (window.ddView) ddView.toQuestion($('area')); /* keep the new question on screen, also in Canvas */ };
-  updateStats();
+  skipVis(true); updateStats();
 }
 function fmt(f) { return esc(f).replace(/[₀-₉]+/g, m => '<sub>' + [...m].map(c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('') + '</sub>'); }
 function hint() { if (S.answered) return; S.hinted = true; flipMood('thinking'); const q = S.q; const h = $('hintBox'); h.classList.add('on'); h.innerHTML = `<span class="tip-label">${ico('bulb')} Professor Tip:</span> ` + (q.kind === 'real' ? `This compound is <b>${esc(q.ex[1])}</b>. ` : '') + esc(q.kind === 'n2p' ? q.g.key : q.g.spot) + (q.kind === 'spot' ? ' ' + esc(q.g.key) : ''); }
@@ -671,14 +683,16 @@ function check() {
   if (ok) return finish(true, false);
   const b = document.querySelector(`.opt[data-id="${S.picked}"]`); b.classList.add('wrong'); b.disabled = true;
   const slip = findSlip(S.picked, S.q.g.id);
-  const fb = $('feedback'); fb.className = 'feedback bad'; flipMood('oops'); fb.innerHTML = `<b>Not yet.</b> That one is ${esc(byId[S.picked].name.toLowerCase())}: ${esc(byId[S.picked].key)}${slip ? `<br><span class="tip-label">${ico('bulb')} Professor Tip:</span> ${esc(slip.tip)}` : ''} Try again${S.tries >= 2 ? ', or tap <b>Show Answer</b>' : ''}.`;
+  const fb = $('feedback'); fb.className = 'feedback bad'; flipMood('oops'); fb.innerHTML = `<b>Not yet.</b> That one is ${esc(byId[S.picked].name.toLowerCase())}: ${esc(byId[S.picked].key)}${slip ? `<br><span class="tip-label">${ico('bulb')} Professor Tip:</span> ${esc(slip.tip)}` : ''} Try again${S.tries >= 2 ? ', or tap <b>Show answer</b>' : ''}.`;
   if (S.tries === 1) { S.streak = 0; updateStats(); record(S.q.g.id, false); ddLog(modeName(), S.q.g.name, false, slip ? slip.id : 'other', S.hinted ? 'hint' : ''); S.results.push({id: S.q.g.id, kind: S.q.kind, ok: false, slip: slip && slip.id}); }
 }
 function modeName() { if (S.mode === 'skill') return 'Skill Check Prep'; if (S.q.kind === 'spot') return 'Spot It'; return S.q.kind === 'p2n' ? 'Picture to Name' : S.q.kind === 'n2p' ? 'Name to Picture' : 'Real Molecules'; }
 function finish(ok, revealed) {
   S.answered = true; const q = S.q, g = q.g;
   document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.dataset.id === g.id) b.classList.add('right'); });
-  if ($('checkBtn')) $('checkBtn').classList.add('hidden'); $('hintBtn').classList.add('hidden'); $('showBtn').classList.add('hidden'); $('nextBtn').classList.remove('hidden'); $('nextBtn').focus({preventScroll: true});
+  if ($('checkBtn')) $('checkBtn').classList.add('hidden'); $('hintBtn').classList.add('hidden'); $('showBtn').classList.add('hidden'); $('nextBtn').classList.remove('hidden'); skipVis(false);
+  /* one filled button at a time (button standard, 2026-12-08): the answer row hides; its Next → is shown once, as the copy under the explanation (#fbNextBtn) */
+  document.querySelector('#area .btn-row').classList.add('dd-done'); setTimeout(() => { const nb = $('fbNextBtn'); if (nb) { nb.focus({preventScroll: true}); if (window.ddView) ddView.reveal(nb, {keep: $('prompt')}); } }, 0);
   const firstTry = ok && S.tries === 1 && !S.hinted;
   const fb = $('feedback');
   if (q.kind === 'spot') { const k = q.m.groups[g.id].length; if (ok) { q.svg.clear(); q.svg.mark(q.m.groups[g.id].flat(), 'ok'); } $('hintBtn').classList.add('hidden'); q.spotNote = `${esc(q.m.name)} has ${k === 1 ? 'one' : k === 2 ? 'two' : k} ${esc(g.name.toLowerCase())} group${k > 1 ? 's' : ''}, highlighted in green. `; }
@@ -694,6 +708,7 @@ function finish(ok, revealed) {
   save(); updateStats();
 }
 function renderDone() {
+  skipVis(false);
   if (S.mode === 'skill') return renderPlan();
   const firsts = S.results.filter(r => r.ok && !r.hinted).length;
   $('area').innerHTML = `<div class="prompt" style="min-height:0"><div style="text-align:center"><div class="bigname">Round complete!</div><p style="font-size:18px;margin:6px 0 0">${firsts} of ${S.deck.length} on the first try · best streak ${P.best}</p></div></div>
@@ -738,6 +753,8 @@ function ddLabView(keep){try{if(new URLSearchParams(location.search).get('view')
 function ddJumpTo(get){let moved=false;const stop=()=>{moved=true};['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,stop,{once:true,passive:true}));const go=()=>{if(moved||document.documentElement.classList.contains('dd-labview'))return;const el=get();if(el)window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-8),behavior:'instant'})};requestAnimationFrame(()=>requestAnimationFrame(go));if(document.readyState!=='complete')addEventListener('load',()=>setTimeout(go,50),{once:true});setTimeout(go,700)}
 function init() {
   renderModes();
+  /* Skip: move this question to the end of the round and show the next one (the round length and score stay the same) */
+  $('skipBtn').onclick = () => { if (S.answered || S.mode === 'study' || S.mode === 'skill' || S.i >= S.deck.length - 1) return; S.deck.push(S.deck.splice(S.i, 1)[0]); if (S.mode === 'spot') nextSpot(); else nextQuestion(); };
   $('modeGrid').addEventListener('click', e => { const b = e.target.closest('.mode-btn'); if (b) setMode(b.dataset.mode); });
   $('rgrid').innerHTML = ''; GROUPS.forEach(g => { const c = document.createElement('div'); c.className = 'rcard'; c.append(drawGroup(g, {noNote: true, noPairs: true})); const t = document.createElement('div'); t.innerHTML = `<b>${esc(g.name)}</b><span>${esc(g.key)}</span>`; c.append(t); $('rgrid').append(c); });
   paintIcons(); renderJourney(); renderMastery();
@@ -748,10 +765,12 @@ function init() {
   ddLabView(['practice']);
   /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode=, ?view=lab or ?groups= link (textbook boxes); 🧭 Tour replays it */
   if (window.ddTour) ddTour.init({id: 'organic', button: '#tourSlot', isNew: () => !P.xp && !P.answered && !Object.keys(P.studied || {}).length, auto: () => { const sp = new URLSearchParams(location.search); return !['mode', 'view', 'groups'].some(k => sp.has(k)); }, steps: () => [
-    ['#modeGrid .mode-btn', 'New? Start with <b>Study</b> to flip the cards. The other tiles are quizzes. Tap one to switch any time.'],
+    ['#modeGrid', 'The modes go in order: <b>Learn</b>, then <b>Practice</b>, then <b>Test yourself</b>. New? Start with <b>Study</b> to flip the cards. Tap any mode to switch.'],
+    ['#howTo', '<b>More tips</b> has the longer how-to: hints, Assisted, mastery, and Skill Check Prep.'],
     ['#flash', 'Tap the card to flip it. The back shows the key feature, a real example, and where you meet it in health care.'],
     /* quiz buttons: only while a quiz question is open (Study has none, Spot It has no Check Answer) */
-    ...($('hintBtn') ? [['#practice .btn-row', ($('checkBtn') ? 'Tap an answer, then <b>Check Answer</b>. ' : '') + '<b>Hint</b> gives a clue. <b>Show Answer</b> explains it but counts as Assisted. After the explanation, <b>Next →</b> shows here and again right under it.']] : []),
+    ...($('hintBtn') ? [['#practice .btn-row', ($('checkBtn') ? 'Tap an answer, then <b>Check Answer</b>. ' : '') + '<b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> explains it but counts as Assisted. After you check, <b>Next →</b> shows up right under the explanation.']] : []),
+    ['#skipBtn', 'Want a different question? Tap <b>Skip ↻</b>. It costs nothing.'],
     ['#mastery h2', '<b>Your 17 groups</b>: each one turns green after 3 correct in a row.'],
     ['#refs', '<b>All 17 groups at a glance</b>: every structure in one place. Tap to open it.'],
     ['#journey', '<b>Chemistry Journey</b>: your XP, level, and badges. Saved on this device.']].filter(([q]) => { const e = document.querySelector(q); return e && e.getClientRects().length; })});
