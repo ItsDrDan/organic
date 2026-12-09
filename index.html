@@ -107,6 +107,9 @@ details[open]>summary .sum-hint{background:#fff;color:var(--brand);border:1.5px 
 .action.primary{background:var(--brand);color:#fff;border-color:var(--edge)}
 .action:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}.action:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
 .action.next{margin-left:auto}
+/* second Next under the explanation (Dr. Dan, 2026-12-08) */
+.fb-next-row{display:flex;justify-content:flex-end;margin-top:10px}#fbNextBtn{margin-left:0;min-height:44px}
+@media (max-width:700px){#fbNextBtn{flex:1 1 100%}}
 .feedback{margin-top:12px;border-radius:16px;padding:12px 14px;display:none;font-size:16px}
 .feedback.good{display:block;background:var(--good-bg);border:1.5px solid #9fd8bb}
 .feedback.bad{display:block;background:var(--bad-bg);border:1.5px solid #f3b4ae}
@@ -370,6 +373,8 @@ function flipMood(m, hold) { if (!hold && Date.now() < flipHold) return; if (hol
   document.querySelectorAll('.flip-mood').forEach(im => { if (im.getAttribute('src') === src) return; im.setAttribute('src', src); im.classList.remove('pop'); void im.offsetWidth; im.classList.add('pop'); }); }
 ['idle', 'thinking', 'correct', 'oops', 'victory'].forEach(m => { const i = new Image(); i.src = 'assets/mascot/flip-' + m + '.webp'; });
 const FLIP_ROW = (fbInner) => `<div class="fb-row"><img class="flip-mood" src="assets/mascot/flip-idle.webp" width="64" height="64" alt="" aria-hidden="true"><div class="fb-col">${fbInner}</div></div>`;
+/* Next button under the explanation too (Dr. Dan, 2026-12-08): a copy of the row's Next → button, shown with it, so students don't scroll back up */
+(function(){const area=document.getElementById('area');if(!area)return;const sync=()=>{const n=document.getElementById('nextBtn'),f=document.getElementById('feedback');let r=document.getElementById('fbNextRow');const on=!!(n&&f&&!n.classList.contains('hidden')&&f.textContent.trim());if(!on){if(r)r.remove();return}if(!r){r=document.createElement('div');r.className='fb-next-row';r.id='fbNextRow';r.innerHTML='<button class="action primary next" id="fbNextBtn" type="button"></button>';(f.closest('.fb-row')||f).insertAdjacentElement('afterend',r);r.firstChild.onclick=()=>{const b=document.getElementById('nextBtn');if(b)b.click();/* jump, not smooth: iOS Safari cancels a long smooth scroll while the new question draws (same as Equilibrium Park) */if(window.ddView){ddView.toQuestion(document.getElementById('area'),{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(document.getElementById('area'),{behavior:'auto'}),250)}}}const b=r.firstChild;if(b.innerHTML!==n.innerHTML)b.innerHTML=n.innerHTML};new MutationObserver(sync).observe(area,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']})})();
 
 const BADGES = [
   {id: 'first', ic: 'sparkle', name: 'First Flip', desc: 'Flip your first card'},
@@ -746,7 +751,7 @@ function init() {
     ['#modeGrid .mode-btn', 'New? Start with <b>Study</b> to flip the cards. The other tiles are quizzes. Tap one to switch any time.'],
     ['#flash', 'Tap the card to flip it. The back shows the key feature, a real example, and where you meet it in health care.'],
     /* quiz buttons: only while a quiz question is open (Study has none, Spot It has no Check Answer) */
-    ...($('hintBtn') ? [['#practice .btn-row', ($('checkBtn') ? 'Tap an answer, then <b>Check Answer</b>. ' : '') + '<b>Hint</b> gives a clue. <b>Show Answer</b> explains it but counts as Assisted.']] : []),
+    ...($('hintBtn') ? [['#practice .btn-row', ($('checkBtn') ? 'Tap an answer, then <b>Check Answer</b>. ' : '') + '<b>Hint</b> gives a clue. <b>Show Answer</b> explains it but counts as Assisted. After the explanation, <b>Next →</b> shows here and again right under it.']] : []),
     ['#mastery h2', '<b>Your 17 groups</b>: each one turns green after 3 correct in a row.'],
     ['#refs', '<b>All 17 groups at a glance</b>: every structure in one place. Tap to open it.'],
     ['#journey', '<b>Chemistry Journey</b>: your XP, level, and badges. Saved on this device.']].filter(([q]) => { const e = document.querySelector(q); return e && e.getClientRects().length; })});
