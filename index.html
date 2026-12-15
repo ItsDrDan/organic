@@ -168,6 +168,20 @@ details.journey>summary::-webkit-details-marker{display:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:860px){.mode-grid{grid-template-columns:repeat(2,1fr)}.mode-btn.solo{grid-column:1/-1}.main{grid-template-columns:1fr}.answers.pics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.hero{padding:14px 16px}.hero-logo{width:84px;height:84px}.answers{grid-template-columns:1fr}.answers.pics{grid-template-columns:repeat(2,1fr)}.mode-title{font-size:22px}.action{padding:10px 14px;font-size:16px}.stat{min-width:64px}}
+/* Desktop layout (1100 px and wider): the mode list runs down the left and the question card sits beside it. Phones and tablets are unchanged. */
+@media(min-width:1100px){
+.app{max-width:1320px!important;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:16px;align-items:start}
+.app>*{grid-column:1/-1;min-width:0}
+.app>#modeGrid{grid-column:1;grid-template-columns:minmax(0,1fr)!important;gap:8px;margin:10px 0}
+.app>#modeGrid .mode-btn{min-height:0;grid-column:auto!important}
+.app>#modeGrid .dd-group{margin:4px 0 0}
+.app>.main{grid-column:2}
+.flash{width:min(760px,100%)}
+.flash .inner{min-height:420px}
+#frontStruct svg{width:auto!important;height:auto!important;min-width:420px;max-width:640px;max-height:300px}
+#area .struct svg,#area .mol svg{max-width:100%}
+}
+/* end desktop layout */
 </style>
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
