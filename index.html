@@ -483,7 +483,7 @@ function setMode(id, deck, scroll = true) {
   S.deck = id === 'spot' ? shuffle(spotPool()).slice(0, 10) : deck ? shuffle(deck) : id === 'skill' ? shuffle(GROUPS.map(g => g.id)).slice(0, 10) : shuffle(GROUPS.map(g => g.id));
   S.i = 0; S.correct = 0; S.streak = 0; S.results = []; updateStats(); skipVis(false);
   if (id === 'study') renderStudy(); else if (id === 'spot') nextSpot(); else nextQuestion();
-  if (scroll) $('practice').scrollIntoView({behavior: 'smooth', block: 'start'});
+  if (scroll) { /* shared helper first (embed.js): also moves the Canvas page; scrollIntoView is only the fallback */ if (window.ddView) ddView.toQuestion($('practice')); else $('practice').scrollIntoView({behavior: 'smooth', block: 'start'}); }
 }
 function updateStats() { $('sAssisted').textContent = P.assisted || 0; $('sCorrect').textContent = S.correct; $('sStreak').textContent = S.streak; $('sBest').textContent = P.best; $('progressFill').style.width = (S.mode === 'study' ? (S.flipIdx + 1) / N : S.i / S.deck.length) * 100 + '%'; }
 
