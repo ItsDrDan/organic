@@ -74,7 +74,7 @@ details[open]>summary .sum-hint{background:#fff;color:var(--brand);border:1.5px 
 .mode-icon{grid-area:i;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#fff;font-size:24px}img.mode-icon{background:none;border-radius:0;object-fit:contain}
 .mode-name{grid-area:n;font-weight:600;font-size:16.5px;line-height:1.15}
 .mode-btn small{grid-area:s;font-size:12.5px;color:var(--muted);font-weight:700}
-.mode-btn[data-mode=study]{--mb:#fff1ea;--ma:#e59a7a}.mode-btn[data-mode=p2n]{--mb:#e7f6e9;--ma:#7caf86}.mode-btn[data-mode=n2p]{--mb:#e6f2ff;--ma:#82afd2}.mode-btn[data-mode=real]{--mb:#fdeaf3;--ma:#d68aae}.mode-btn[data-mode=mixed]{--mb:#f0e8fc;--ma:#ad8cce}.mode-btn[data-mode=skill]{--mb:#fff6dc;--ma:#e0b851}
+.mode-btn[data-mode=study]{--mb:#fff1ea;--ma:#e59a7a}.mode-btn[data-mode=p2n]{--mb:#e7f6e9;--ma:#7caf86}.mode-btn[data-mode=n2p]{--mb:#e6f2ff;--ma:#82afd2}.mode-btn[data-mode=real]{--mb:#fdeaf3;--ma:#d68aae}.mode-btn[data-mode=spot]{--mb:#e3f7f6;--ma:#6fb7b3}.mode-btn[data-mode=mixed]{--mb:#f0e8fc;--ma:#ad8cce}.mode-btn[data-mode=skill]{--mb:#fff6dc;--ma:#e0b851}
 
 /* practice */
 .main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
@@ -198,6 +198,13 @@ details.journey>summary::-webkit-details-marker{display:none}
 html{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 .toast{bottom:calc(22px + env(safe-area-inset-bottom))}
 </style>
+<style id="dd-embed">/* ?embed=1: this game shown as a mode inside another one (games/brand/gameframe.v1.js) */
+html.dd-inside :is(.hero,.dd-steps,.dd-help,.app>.footer-note,.ddfb){display:none!important}
+html.dd-inside body{background:none}html.dd-inside body::before{display:none}
+html.dd-inside .app{padding:5px}
+@media(max-width:330px){html.dd-inside .mode-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script id="dd-embed-js">if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add('dd-inside');</script>
 </head>
 <body>
 <div class="toast" id="toast" role="status"></div>
@@ -787,7 +794,7 @@ function init() {
   if (m0 === 'study') window.scrollTo(0, 0); else ddJumpTo(() => $('practice'));
   ddLabView(['practice']);
   /* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode=, ?view=lab or ?groups= link (textbook boxes); 🧭 Tour replays it */
-  if (window.ddTour) ddTour.init({id: 'organic', button: '#tourSlot', isNew: () => !P.xp && !P.answered && !Object.keys(P.studied || {}).length, auto: () => { const sp = new URLSearchParams(location.search); return !['mode', 'view', 'groups'].some(k => sp.has(k)); }, steps: () => [
+  if (window.ddTour && !document.documentElement.classList.contains('dd-inside')) ddTour.init({id: 'organic', button: '#tourSlot', isNew: () => !P.xp && !P.answered && !Object.keys(P.studied || {}).length, auto: () => { const sp = new URLSearchParams(location.search); return !['mode', 'view', 'groups'].some(k => sp.has(k)); }, steps: () => [
     ['#modeGrid', 'The modes go in order: <b>Learn</b>, then <b>Practice</b>, then <b>Test yourself</b>. New? Start with <b>Study</b> to flip the cards. Tap any mode to switch.'],
     ['#howTo', '<b>More tips</b> has the longer how-to: hints, Assisted, mastery, and Skill Check Prep.'],
     ['#flash', 'Tap the card to flip it. The back shows the key feature, a real example, and where you meet it in health care.'],
